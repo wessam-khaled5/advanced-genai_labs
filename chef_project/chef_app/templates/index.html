@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chef 👨‍🍳</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 50px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+           width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+        pre {
+            text-align: left;
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>👨‍🍳 AI Chef Assistant</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="ingredients" placeholder="Enter ingredients...">
+        <br>
+        <button type="submit">Cook 🍳</button>
+    </form>
+
+    {% if result %}
+        <h3>Result:</h3>
+        <pre>{{ result }}</pre>
+    {% endif %}
+</div>
+
+</body>
+</html>
