@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Nutrition AI Agent</title></head>
+<body>
+    <h2>Nutrition AI Assistant</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <textarea name="message" placeholder="Describe your meal..." required></textarea><br>
+        <input type="file" name="image" accept="image/*"><br>
+        <button type="submit">Analyze Meal</button>
+    </form>
+
+    {% if response %}
+        <div style="margin-top: 20px; border: 1px solid #ccc; padding: 10px;">
+            <strong>AI Response:</strong>
+            <p>{{ response|linebreaks }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>
