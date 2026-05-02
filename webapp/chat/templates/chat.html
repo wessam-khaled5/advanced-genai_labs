@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Agent</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            max-width: 60%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        .user {
+            background: #2563eb;
+            align-self: flex-end;
+        }
+
+        .bot {
+            background: #1e293b;
+            align-self: flex-start;
+        }
+
+        #input-area {
+            display: flex;
+            padding: 10px;
+            background: #020617;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px;
+            margin-left: 10px;
+            background: #22c55e;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chat-box"></div>
+
+<div id="input-area">
+    <input type="text" id="input" placeholder="Ask something..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function addMessage(text, type) {
+    let msg = document.createElement("div");
+    msg.classList.add("message", type);
+    msg.innerText = text;
+
+    document.getElementById("chat-box").appendChild(msg);
+    document.getElementById("chat-box").scrollTop = 9999;
+}
+
+function sendMessage() {
+    let input = document.getElementById("input");
+    let text = input.value;
+
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    // loading
+    let loading = document.createElement("div");
+    loading.classList.add("message", "bot");
+    loading.innerText = "Typing...";
+    document.getElementById("chat-box").appendChild(loading);
+
+    fetch("/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: "q=" + text
+    })
+    .then(res => res.json())
+    .then(data => {
+        loading.remove();
+        addMessage(data.response, "bot");
+    });
+}
+
+// CSRF helper
+function getCookie(name) {
+    let cookieValue = null;
+    let cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let c = cookies[i].trim();
+        if (c.startsWith(name + '=')) {
+            cookieValue = c.substring(name.length + 1);
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+</body>
+</html>
